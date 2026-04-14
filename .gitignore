@@ -1,0 +1,10 @@
+output_data/
+output_plot/
+data_tables/raw_long_feature_table.csv
+Rplots.pdf
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+~$*
