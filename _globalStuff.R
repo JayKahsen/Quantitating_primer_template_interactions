@@ -1,4 +1,3 @@
-rm(list = ls())
 
 ################################################################################
 message("10 # SETUP")
@@ -9,14 +8,20 @@ script_description <- paste(
   "Quantitating analysis scripts."
 )
 
-wd <- getwd()
-cmd_args <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", cmd_args, value = TRUE)
-if (length(file_arg) > 0) {
-  wd <- dirname(normalizePath(sub("^--file=", "", file_arg[1])))
-} else if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
-  wd <- dirname(normalizePath(rstudioapi::getSourceEditorContext()$path))
+get_script_dir <- function() {
+  source_files <- vapply(sys.frames(), function(frame) {
+    if (is.null(frame$ofile)) "" else as.character(frame$ofile)[1]
+  }, character(1))
+  source_files <- source_files[nzchar(source_files)]
+  if (length(source_files)) return(dirname(normalizePath(tail(source_files, 1))))
+  file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  if (length(file_arg)) return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
 }
+wd <- get_script_dir()
 setwd(wd)
 
 ################################################################################

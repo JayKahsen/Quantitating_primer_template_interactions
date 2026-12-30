@@ -1,3 +1,5 @@
+rm(list = ls())
+
 ################################################################################
 message("10 # SETUP")
 ################################################################################
@@ -8,6 +10,11 @@ script_description <- paste(
 )
 
 get_script_dir <- function() {
+  source_files <- vapply(sys.frames(), function(frame) {
+    if (is.null(frame$ofile)) "" else as.character(frame$ofile)[1]
+  }, character(1))
+  source_files <- source_files[nzchar(source_files)]
+  if (length(source_files)) return(dirname(normalizePath(tail(source_files, 1))))
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", cmd_args, value = TRUE)
   if (length(file_arg) > 0) {
@@ -462,7 +469,7 @@ f4b=ggplot(df, aes(x = x, y = y)) +
   scale_alpha_manual(values = c("ideal"=1),labels = c("ideal"="0-200")) +
   scale_size_manual(values = c("ideal"=7),labels = c("ideal"="Ideal")) +
   scale_shape_manual(values = cShape) +
-  scale_color_manual(values = cPalette,labels = c("45 °C","45 °C")) +
+  scale_color_manual(values = cPalette,labels = c("45C" = "45 °C", "55C" = "55 °C")) +
   scale_fill_manual(values = cPalette) +
   
   guides(color = guide_legend(order=3,title = NULL,override.aes = list(size=4)))+

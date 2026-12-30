@@ -84,3 +84,9 @@ The scripts use `set_output()` to direct generated review outputs into:
 - `output_plot/<script_title>/` for human-view plot exports
 
 Those output folders are runtime-generated and are typically not committed back to GitHub.
+
+## Publication audit and batch execution
+
+Run `Rscript run_figures.R` to render all retained analysis figure scripts with progress and per-script logs. Uses the supplied processed tables; raw sequencing reconstruction is optional. See [PUBLICATION_VALIDATION.md](PUBLICATION_VALIDATION.md) for verified results and remaining gaps. Fresh figures and the formatted audit workbook are in `output_plot/`; reusable analysis objects are in `output_data/`.
+
+Export mapping: `Fig_5a.png` is published Figure 5A; `Fig_5b.png` is published Figure 5C. The current scripts do not assemble the table panels into the final publication composites.
